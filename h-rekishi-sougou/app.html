@@ -184,6 +184,7 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .say.s .who2{background:light-dark(#3d6fd6,#6f97ff)}
 .say p{margin:0!important;background:var(--bg);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:15.5px;line-height:1.75}
 .say.s{flex-direction:row-reverse}.say.s p{border-radius:14px 4px 14px 14px;background:light-dark(#eef3ff,#1f2740)}
+.prints{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 12px;font-size:14px}.prints a{display:inline-block;background:var(--red);color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:6px 16px}.prints a.sub{background:#fff;color:var(--red);border:1.5px solid var(--red)}.prints small{color:var(--sub)}
 .txtlink{color:#fff;font-weight:900;white-space:nowrap}
 .howto{font-size:14px;color:var(--sub);margin:6px 0 16px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -194,7 +195,7 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 <body>
 <header><div class="in">
   <h1>歴史総合 流れでわかる歴史</h1>
-  <p class="lead">高校生・高認受験生向け。歴史総合の流れをつかみ、赤シートで隠して覚え、4択（共通テスト形式つき）で確かめる。わからない言葉はタップ！　<a class="txtlink" href="text.html">印刷用テキスト</a></p>
+  <p class="lead">高校生・高認受験生向け。歴史総合の流れをつかみ、赤シートで隠して覚え、4択（共通テスト形式つき）で確かめる。わからない言葉はタップ！　<a class="txtlink" href="text.html">くわしいテキスト（全単元・印刷用）</a></p>
   <nav class="units" id="units" role="tablist"></nav>
 </div></header>
 <div class="wrap">
@@ -253,7 +254,9 @@ function renderTabs(){
   const u0=UNITS[st.u];
   $("#modes").innerHTML=MODES.filter(([k])=>k!=="map"||(u0.maps&&u0.maps.length)).map(([k,n])=>`<button role="tab" aria-selected="${k==st.m}" data-m="${k}">${n}</button>`).join("");
 }
-function head(u){return `<h2>単元${u.no}　${esc(u.title)}</h2><p class="meta">${esc(u.era)}／${esc(u.page)}</p>`}
+function head(u){return `<h2>単元${u.no}　${esc(u.title)}</h2><p class="meta">${esc(u.era)}／${esc(u.page)}</p>${prints(u)}`}
+/* 閲覧・印刷：A4表裏プリント（PDF）と、全文を読める「くわしいテキスト」 */
+function prints(u){return `<div class="prints"><b>🖨 閲覧・印刷</b>${PRINTED.includes(u.no)?`<a href="pdf/u${String(u.no).padStart(2,"0")}-print.pdf" target="_blank" rel="noopener">テキスト＋確認テスト</a><small>A4表裏1枚</small>`:""}<a class="sub" href="text.html?u=${u.no}" target="_blank" rel="noopener">くわしいテキスト</a></div>`}
 
 /* ----- 流れで覚える ----- */
 function illus(u){

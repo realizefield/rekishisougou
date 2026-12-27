@@ -3,7 +3,9 @@ const ud=fs.existsSync(__dirname+"/units")?fs.readdirSync(__dirname+"/units").fi
 const d=fs.readFileSync(__dirname+"/data.js","utf8")+"\n"+ud+"\nUNITS.sort((a,b)=>a.no-b.no);\n",a=fs.readFileSync(__dirname+"/app.html","utf8");
 const im=fs.existsSync(__dirname+"/images.js")?fs.readFileSync(__dirname+"/images.js","utf8"):"";
 const au=fs.existsSync(__dirname+"/audio/manifest.json")?"const AUDIO="+JSON.stringify(Object.keys(JSON.parse(fs.readFileSync(__dirname+"/audio/manifest.json","utf8"))))+";\n":"";
-fs.writeFileSync(__dirname+"/h-rekishi-sougou.html",a.replace('/*__DATA__*/',()=>im+"\n"+au+d));
+/* A4表裏プリント（tools/print.js で作る）がある単元の番号 */
+const pr="const PRINTED="+JSON.stringify(fs.existsSync(__dirname+"/pdf")?fs.readdirSync(__dirname+"/pdf").map(f=>(f.match(/^u(\d+)-print\.pdf$/)||[])[1]).filter(Boolean).map(Number).sort((a,b)=>a-b):[])+";\n";
+fs.writeFileSync(__dirname+"/h-rekishi-sougou.html",a.replace('/*__DATA__*/',()=>im+"\n"+au+pr+d));
 const tx=fs.readFileSync(__dirname+"/text-src.html","utf8");
 fs.writeFileSync(__dirname+"/text.html",tx.replace('/*__DATA__*/',()=>d));
 eval(d.replace(/^const /gm,'var ')+';global.T=TERMS;global.U=UNITS');

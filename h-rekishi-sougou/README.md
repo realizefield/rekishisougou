@@ -5,7 +5,9 @@
 | ファイル | 内容 |
 |---|---|
 | `h-rekishi-sougou.html` | サイト本体（これを開けば動きます） |
-| `text.html` | 印刷用テキスト（赤字版・書きこみ版・解答つき） |
+| `text.html` | くわしいテキスト（全文。赤字版・書きこみ版・解答つき。`?u=16` で1単元だけ） |
+| `pdf/uNN-print.pdf` | A4表裏プリント（表テキスト・裏確認テスト・答えは下に逆さ）。単元画面の「閲覧・印刷」から開く |
+| `prints/pNN.js`・`tools/print.js` | プリントの原稿と、PDFを作る道具（作り方は print.js の冒頭）。PDFを作ったら `node build.js` |
 | `data.js` | 全体の入れもの |
 | `units/uNN.js` | 単元データ（1単元1ファイル。u01〜u26） |
 | `img/` | 各段の図（rekishisougou/kyuban の挿絵を縮小したもの） |
