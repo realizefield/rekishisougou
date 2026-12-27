@@ -7,7 +7,7 @@
 | `h-rekishi-sougou.html` | サイト本体（これを開けば動きます） |
 | `text.html` | 印刷用テキスト（赤字版・書きこみ版・解答つき） |
 | `data.js` | 全体の入れもの |
-| `units/uNN.js` | 単元データ（1単元1ファイル。いまは u01〜u15） |
+| `units/uNN.js` | 単元データ（1単元1ファイル。u01〜u26） |
 | `img/` | 各段の図（rekishisougou/kyuban の挿絵を縮小したもの） |
 | `app.html` / `text-src.html` | 画面のしくみ（サイト／テキスト） |
 | `build.js` | `node build.js` で h-rekishi-sougou.html と text.html を作る |

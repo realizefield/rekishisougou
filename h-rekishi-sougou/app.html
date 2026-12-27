@@ -211,6 +211,10 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 <div class="vo" id="vo" role="dialog" aria-modal="true" aria-label="音声解説"><div class="voin" id="voin"></div></div>
 
 <script>
+/* 体験版のブラウザでだけ、体験の範囲（単元1〜13・7日間）の番人を読み込む。本科・高校の生徒さんには何も起きない */
+try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){const g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g)}}catch(e){}
+</script>
+<script>
 /*__DATA__*/
 </script>
 <script>
@@ -253,6 +257,7 @@ function head(u){return `<h2>単元${u.no}　${esc(u.title)}</h2><p class="meta"
 
 /* ----- 流れで覚える ----- */
 function illus(u){
+  if(!u.illust)return"";
   const key="img:"+u.id, img=u.illust.img||store.get(key,"");
   return `<section class="illus">
    ${img?`<div class="img"><img src="${esc(img)}" alt="単元${u.no}の時代の流れイラスト"></div>`:""}
